@@ -1,0 +1,16 @@
+# Apple / Xcode
+.DS_Store
+DerivedData/
+*.xcuserstate
+*.ipa
+*.xcarchive
+
+# Secrets and local signing material
+*.p12
+*.mobileprovision
+*.session
+*.sqlite
+*.sqlite3
+.env
+.env.*
+secrets/
