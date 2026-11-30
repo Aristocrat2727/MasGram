@@ -1,0 +1,28 @@
+name: MasGram iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup environment
+        run: |
+          xcodebuild -version
+          swift --version
+          python3 --version
+
+      - name: Check Telegram source
+        run: |
+          test -f versions.json
+          test -f build-system/Make/Make.py
+          echo "Telegram source detected"
+
+**Важно:** это пока проверка исходников, а не сборка IPA. Следующим шагом настроим реальную компиляцию Telegram-iOS.
